@@ -1,5 +1,6 @@
-package com.hoaiphong.validationdemo.dto;
+package com.hoaiphong.validationdemo.dto.request;
 
+import com.hoaiphong.validationdemo.configuration.Translator;
 import com.hoaiphong.validationdemo.groups.OnCreate;
 import com.hoaiphong.validationdemo.groups.OnUpdate;
 import com.hoaiphong.validationdemo.validation.PasswordMatch;
@@ -7,6 +8,8 @@ import com.hoaiphong.validationdemo.validation.UniqueEmail;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.*;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @PasswordMatch
@@ -16,18 +19,13 @@ import java.util.List;
 @AllArgsConstructor
 public class StudentRequest {
 
-    @Null(groups = OnCreate.class, message = "ID phải null khi tạo mới")
-    @NotNull(groups = OnUpdate.class, message = "ID bắt buộc khi cập nhật")
-    private Long id;
-
-    @NotBlank(message = "Tên không được để trống")
+    @NotBlank(message = "{student.name.notblank}")
     @Size(min = 2, max = 50, message = "Tên phải từ 2–50 ký tự")
     private String name;
 
-    @NotNull(message = "Tuổi không được null")
-    @Min(value = 18, message = "Tuổi tối thiểu là 18")
-    @Max(value = 60, message = "Tuổi tối đa là 60")
-    private Integer age;
+    @NotNull(message = "Ngày sinh không được null")
+    @Past(message = "Ngày sinh phải là trong quá khứ")
+    private LocalDate dateOfBirth;
 
     @Email(message = "Email không hợp lệ")
     @UniqueEmail
@@ -35,11 +33,16 @@ public class StudentRequest {
 
     @Pattern(regexp = "^(male|female|other)$", message = "Giới tính chỉ nhận male, female, hoặc other")
     private String gender;
+//    @EnumPattern(name = "gender", regexp = "MALE|FEMALE|OTHER")
+//    private StudentGender gender;
 
-    @NotBlank(message = "Mật khẩu không được trống")
+
+    @Null(groups = OnUpdate.class, message = "phải null khi update")
+    @NotNull(groups = OnCreate.class, message = "k đc null khi create")
     private String password;
 
-    @NotBlank(message = "Xác nhận mật khẩu không được trống")
+    @Null(groups = OnUpdate.class, message = "phải null khi update")
+    @NotNull(groups = OnCreate.class, message = "k đc null khi create")
     private String confirmPassword;
 
     @Valid

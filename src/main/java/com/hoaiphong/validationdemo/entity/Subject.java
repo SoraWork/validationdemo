@@ -7,7 +7,6 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Subject {
 
     @Id
@@ -17,7 +16,7 @@ public class Subject {
     private String subjectName;
     private Double score;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     @JoinColumn(name = "student_id")
     private Student student;
 }

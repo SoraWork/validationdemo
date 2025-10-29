@@ -1,4 +1,4 @@
-package com.hoaiphong.validationdemo.dto;
+package com.hoaiphong.validationdemo.dto.request;
 
 import jakarta.validation.constraints.*;
 import lombok.*;

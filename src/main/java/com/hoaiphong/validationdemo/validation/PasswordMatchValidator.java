@@ -1,6 +1,6 @@
 package com.hoaiphong.validationdemo.validation;
 
-import com.hoaiphong.validationdemo.dto.StudentRequest;
+import com.hoaiphong.validationdemo.dto.request.StudentRequest;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 

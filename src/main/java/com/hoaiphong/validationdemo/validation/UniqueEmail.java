@@ -1,5 +1,6 @@
 package com.hoaiphong.validationdemo.validation;
 
+import com.hoaiphong.validationdemo.configuration.Translator;
 import jakarta.validation.*;
 import java.lang.annotation.*;
 
@@ -7,7 +8,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = UniqueEmailValidator.class)
 public @interface UniqueEmail {
-    String message() default "Email đã tồn tại";
+    String message() default "{student.email.exist}";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 }
