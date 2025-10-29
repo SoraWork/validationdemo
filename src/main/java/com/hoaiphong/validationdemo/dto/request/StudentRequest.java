@@ -44,5 +44,5 @@ public class StudentRequest {
 
     @Valid
     @NotEmpty(message = "Danh sách môn học không được rỗng")
-    private List<SubjectRequest> subjects;
+    private List<@Valid SubjectRequest> subjects;
 }
