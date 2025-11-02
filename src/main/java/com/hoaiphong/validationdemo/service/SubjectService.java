@@ -21,21 +21,22 @@ public class SubjectService {
     }
 
 
+    @Transactional
     public void saveSubject(Student student) {
-//        Subject subject = new Subject();
-//        subject.setStudent(student);
-//        subject.setSubjectName("11");
-//        subject.setScore(5d);
-//        Subject subject2 = new Subject();
-//        subject2.setStudent(student);
-//        subject2.setSubjectName("22");
-//        subject2.setScore(100d);
-//
-//        List<Subject> subjects = new ArrayList<>();
-//        subjects.add(subject);
-//        subjects.add(subject2);
-//
-//        subjectRepository.saveAll(subjects);
+        Subject subject = new Subject();
+        subject.setStudent(student);
+        subject.setSubjectName("11");
+        subject.setScore(5d);
+        Subject subject2 = new Subject();
+        subject2.setStudent(student);
+        subject2.setSubjectName("22");
+        subject2.setScore(100d);
+
+        List<Subject> subjects = new ArrayList<>();
+        subjects.add(subject);
+        subjects.add(subject2);
+
+        subjectRepository.saveAll(subjects);
         throw new RuntimeException("2222");
     }
 }

@@ -20,6 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
 import java.time.LocalDate;
 import java.time.Period;
@@ -38,7 +39,7 @@ public class StudentService {
     private final EntityManager em;
 
 
-   @Transactional
+   @Transactional(noRollbackFor = Throwable.class)
     public StudentResponse createStudent(StudentRequest request) {
         Student student = new Student();
         student.setName("Doan Doan");

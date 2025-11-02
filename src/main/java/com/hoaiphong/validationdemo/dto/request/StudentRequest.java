@@ -1,6 +1,5 @@
 package com.hoaiphong.validationdemo.dto.request;
 
-import com.hoaiphong.validationdemo.configuration.Translator;
 import com.hoaiphong.validationdemo.groups.OnCreate;
 import com.hoaiphong.validationdemo.groups.OnUpdate;
 import com.hoaiphong.validationdemo.validation.PasswordMatch;
